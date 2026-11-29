@@ -1,0 +1,147 @@
+{
+  "provenance": "PLACEHOLDER CONTENT. Paraphrased summaries written for this course prototype. Replace each passage text with the official wording of Fla. Stat. 1009.286, the FAU excess-hours policy and the FAU appeal form before any real use. See docs/limitations.md.",
+  "categories": [
+    {
+      "key": "medical_hardship",
+      "label": "Medical hardship"
+    },
+    {
+      "key": "family_emergency",
+      "label": "Family emergency"
+    },
+    {
+      "key": "military_service",
+      "label": "Military service"
+    },
+    {
+      "key": "disability_accommodation",
+      "label": "Disability accommodation"
+    },
+    {
+      "key": "advising_error",
+      "label": "Advising error"
+    },
+    {
+      "key": "course_unavailable",
+      "label": "Required course unavailable"
+    },
+    {
+      "key": "program_change",
+      "label": "Program or curriculum change by the institution"
+    },
+    {
+      "key": "disaster_or_emergency",
+      "label": "Natural disaster or declared emergency"
+    }
+  ],
+  "passages": [
+    {
+      "id": "STAT-SURCHARGE",
+      "title": "Excess-hours surcharge (summary)",
+      "categories": [
+        "all"
+      ],
+      "text": "A student who earns credit hours beyond 120 percent of the hours required for the degree program is charged an additional surcharge on the excess hours.",
+      "kind": "statute"
+    },
+    {
+      "id": "STAT-EXCLUDED",
+      "title": "Hours excluded from the count (summary)",
+      "categories": [
+        "all"
+      ],
+      "text": "Some hours are excluded from the excess-hours count, including remedial coursework, internship hours, hours earned while on active military duty, and hours dropped for a documented hardship withdrawal.",
+      "kind": "statute"
+    },
+    {
+      "id": "STAT-NOTICE",
+      "title": "Notice of the surcharge policy (summary)",
+      "categories": [
+        "all"
+      ],
+      "kind": "statute",
+      "text": "The institution must tell students about the excess-hours surcharge and how it is calculated."
+    },
+    {
+      "id": "POLICY-RECORD-ERROR",
+      "title": "Record coding or calculation errors (summary)",
+      "categories": [
+        "all"
+      ],
+      "kind": "policy",
+      "text": "When a student states that a course was miscoded or the hour count was calculated incorrectly, a reviewer compares the claim with the official academic record."
+    },
+    {
+      "id": "FORM-MEDICAL",
+      "title": "Medical hardship category (summary)",
+      "categories": [
+        "medical_hardship"
+      ],
+      "text": "Medical hardship applies when a documented illness or injury of the student required a reduced course load or withdrawal. Supporting documentation from a licensed provider is expected.",
+      "kind": "category"
+    },
+    {
+      "id": "FORM-FAMILY",
+      "title": "Family emergency category (summary)",
+      "categories": [
+        "family_emergency"
+      ],
+      "text": "Family emergency applies when a documented serious event involving the student's immediate family required a reduced course load or withdrawal.",
+      "kind": "category"
+    },
+    {
+      "id": "FORM-MILITARY",
+      "title": "Military service category (summary)",
+      "categories": [
+        "military_service"
+      ],
+      "text": "Military service applies when the student was called to active duty or deployed during the terms in question. Orders or an official letter are expected.",
+      "kind": "category"
+    },
+    {
+      "id": "FORM-DISABILITY",
+      "title": "Disability accommodation category (summary)",
+      "categories": [
+        "disability_accommodation"
+      ],
+      "text": "Disability accommodation applies when an approved accommodation required a reduced course load or extended time to complete the degree. A letter from the accessibility office is expected.",
+      "kind": "category"
+    },
+    {
+      "id": "FORM-ADVISING",
+      "title": "Advising error category (summary)",
+      "categories": [
+        "advising_error"
+      ],
+      "text": "Advising error applies when written advice from the institution led the student to take courses that did not count toward the degree. Written evidence of the advice is expected.",
+      "kind": "category"
+    },
+    {
+      "id": "FORM-COURSE",
+      "title": "Required course unavailable category (summary)",
+      "categories": [
+        "course_unavailable"
+      ],
+      "text": "Required course unavailable applies when a course required for the degree was not offered in a timely way and the student took additional courses as a result.",
+      "kind": "category"
+    },
+    {
+      "id": "FORM-PROGRAM",
+      "title": "Program change category (summary)",
+      "categories": [
+        "program_change"
+      ],
+      "text": "Program change applies when the institution changed or discontinued a program or curriculum and the student had to take additional hours as a result.",
+      "kind": "category"
+    },
+    {
+      "id": "FORM-DISASTER",
+      "title": "Natural disaster or declared emergency category (summary)",
+      "categories": [
+        "disaster_or_emergency"
+      ],
+      "text": "Natural disaster or declared emergency applies when a declared emergency or disaster prevented the student from completing courses in the terms in question.",
+      "kind": "category"
+    }
+  ]
+}

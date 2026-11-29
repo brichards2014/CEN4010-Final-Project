@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Excess-Hours Appeals</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:960px;margin:24px auto;padding:0 16px;color:#16202c}
+h1{font-size:22px}h2{font-size:17px;margin-top:24px}
+section{border:1px solid #ccd;border-radius:6px;padding:12px;margin:12px 0}
+button{padding:4px 10px;margin:2px}textarea,input,select{font:inherit;width:100%;box-sizing:border-box;margin:4px 0}
+.tag{display:inline-block;padding:0 6px;border-radius:4px;background:#e8eef7;font-size:12px}
+.OVERDUE{background:#f6d5d5}.AT_RISK{background:#fbe8c8}.ON_TRACK{background:#dcefdc}
+pre{white-space:pre-wrap;background:#f6f4ee;padding:8px;border-radius:4px}
+.note{color:#555;font-size:13px}
+</style></head><body>
+<h1>Excess-Hours Appeals (course prototype, synthetic data)</h1>
+<p class="note">The system proposes facts and policy passages. People review, map and decide.</p>
+<section><label>Sign in as <select id="who"></select></label> <button onclick="login()">Sign in</button> <span id="me"></span></section>
+<div id="app"></div>
+<script>
+let token=null,role=null,meta=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function api(method,path,body){
+  const r=await fetch(path,{method,headers:{"content-type":"application/json",...(token?{authorization:"Bearer "+token}:{})},body:body?JSON.stringify(body):undefined});
+  const j=await r.json();if(!r.ok)throw new Error(j.message||r.statusText);return j;}
+async function init(){
+  meta=await api("GET","/api/meta");
+  try{const users=await api("GET","/api/demo/users");
+    $("#who").innerHTML=users.map(u=>`<option value="${esc(u.token)}" data-role="${u.role}">${esc(u.name)} [${u.role}]</option>`).join("");
+  }catch(e){$("#who").outerHTML='<input id="who" placeholder="Paste token">';}
+}
+function basisOptions(){return Object.entries(meta.basis_options).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("")+`<option value="NO_BASIS_FOUND">No statutory basis found</option>`;}
+function login(){const w=$("#who");token=w.value;role=w.selectedOptions?w.selectedOptions[0].dataset.role:null;$("#me").textContent="Signed in as "+(role||"user");render();}
+async function render(){
+  const app=$("#app");
+  try{
+    if(role==="student"){
+      const cases=await api("GET","/api/cases");
+      app.innerHTML=`<h2>Submit an appeal</h2><section>
+      <select id="cat"><option value="other">Other: not one of the 8 categories</option>${Object.entries(meta.categories).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("")}</select>
+      <textarea id="desc" rows="6" placeholder="Describe your situation"></textarea>
+      <label><input type="checkbox" id="calc" style="width:auto"> I believe my hour count is calculated incorrectly</label>
+      <button onclick="submitCase()">Submit</button></section>
+      <h2>Your appeals</h2>`+cases.map(c=>`<section><b>${esc(c.ref)}</b> <span class="tag">${c.status}</span> ${esc(c.decision||"")}<br>Review due: ${esc(c.review_due||"n/a")}<br>${esc(c.message||"")}<br><span class="note">Contact: ${esc(c.contact)}</span></section>`).join("");
+    } else if(role==="registrar"){
+      const rep=await api("GET","/api/report");const cases=await api("GET","/api/cases");
+      app.innerHTML=`<h2>Report</h2><pre>${esc(JSON.stringify(rep,null,2))}</pre><h2>All cases</h2>`+cases.map(c=>`<section>${esc(c.ref)} <span class="tag">${c.status}</span> <span class="tag ${c.sla||""}">${c.sla||""}</span></section>`).join("");
+    } else {
+      const cases=await api("GET","/api/cases");
+      app.innerHTML=`<h2>Queue</h2>`+(cases.length?cases.map(c=>`<section>${esc(c.ref)} <span class="tag ${c.sla||""}">${c.sla||c.status}</span> <button onclick="openCase(${c.id})">Open</button></section>`).join(""):"<p>No cases waiting.</p>")+`<div id="detail"></div>`;
+    }
+  }catch(e){app.innerHTML=`<p>${esc(e.message)}</p>`;}
+}
+async function submitCase(){
+  try{const r=await api("POST","/api/cases",{category:$("#cat").value,description:$("#desc").value,calc_error_alleged:$("#calc").checked});
+    alert("Submitted "+r.ref+". Contact: "+r.contact);render();}catch(e){alert(e.message);}
+}
+async function openCase(id){
+  const c=await api("GET","/api/cases/"+id);const d=$("#detail");
+  if(role==="decision_maker"){
+    d.innerHTML=`<h2>${esc(c.ref)}</h2><pre>${esc(c.brief.markdown)}</pre>
+    <select id="dec"><option>APPROVED</option><option>DENIED</option></select>
+    <select id="basis">${basisOptions()}</select>
+    <textarea id="why" placeholder="Rationale"></textarea><button onclick="decide(${id})">Record decision</button>`;return;}
+  d.innerHTML=`<h2>${esc(c.ref)}</h2><p class="note">${esc(c.extraction_status)} ${esc(c.extraction_note)} Withheld by citation check: ${c.withheld_count}</p>
+  <h2>Documents</h2>`+c.documents.map(x=>`<pre>${esc(x.filename)}${x.readable?"":" (unreadable)"}\n${esc(x.text||"")}</pre>`).join("")+
+  `<h2>Proposed items</h2>`+c.items.map(i=>`<section><span class="tag">${esc(i.ai_label)}</span> <b>${esc(i.label)}</b>: ${esc(i.edited_value||i.value)} <span class="tag">${i.disposition}</span><br><span class="note">${esc(i.source_ref)}: "${esc(i.excerpt)}"</span><br>
+  ${role==="reviewer"||role==="records_reviewer"?`<button onclick="disp(${id},${i.id},'ACCEPTED')">Accept</button><button onclick="disp(${id},${i.id},'REJECTED')">Reject</button><button onclick="edit(${id},${i.id})">Edit</button>`:""}</section>`).join("")+
+  (role==="records_reviewer"?`<button onclick="lookup(${id})">Run records lookup</button><pre>${esc(JSON.stringify(c.record_lookup,null,1))}</pre>`:`<button onclick="escalate(${id})">Escalate to records reviewer</button>`)+
+  (`<select id="mc">${basisOptions()}</select>
+  <textarea id="why" placeholder="Your statutory mapping rationale"></textarea><label><input type="checkbox" id="noai" style="width:auto"> No AI-extracted facts were used</label>
+  <button onclick="complete(${id})">Complete review</button>`);
+}
+async function disp(c,i,d){try{await api("POST",`/api/cases/${c}/items/${i}/disposition`,{disposition:d});openCase(c);}catch(e){alert(e.message);}}
+async function edit(c,i){const v=prompt("Corrected value");if(!v)return;try{await api("POST",`/api/cases/${c}/items/${i}/disposition`,{disposition:"EDITED",edited_value:v});openCase(c);}catch(e){alert(e.message);}}
+async function escalate(c){try{await api("POST",`/api/cases/${c}/escalate`);render();}catch(e){alert(e.message);}}
+async function lookup(c){try{await api("POST",`/api/cases/${c}/records-lookup`);openCase(c);}catch(e){alert(e.message);}}
+async function complete(c){try{await api("POST",`/api/cases/${c}/complete-review`,{mapping_basis:$("#mc").value,mapping_rationale:$("#why").value,no_ai_facts_confirmed:$("#noai").checked});render();}catch(e){alert(e.message);}}
+async function decide(c){try{await api("POST",`/api/cases/${c}/decision`,{decision:$("#dec").value,basis:$("#basis").value,rationale:$("#why").value});render();}catch(e){alert(e.message);}}
+init();
+</script></body></html>
