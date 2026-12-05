@@ -1,6 +1,6 @@
 # Validation
 
-Run `python -m pytest -q`. Last result: 75 passed.
+Run `python -m pytest -q`. Last result: 80 passed.
 
 | Assignment 2 test | Test | Result |
 |---|---|---|
@@ -17,3 +17,5 @@ Three synthetic cases from the validation plan:
 - Unreadable attachment: `test_unreadable_attachment_flagged`.
 
 Observed behavior from `python scripts/demo_walkthrough.py`: the typical case produced 10 proposed items with 0 withheld, the reviewer edited 1 fact and accepted 4, and the registrar report showed an acceptance rate of 1.0 on 5 facts. One sample is too small to say anything about extraction quality.
+
+Sample data: `tests/test_sample_data.py` submits each file in `data/sample/` and checks its routing and extraction status.

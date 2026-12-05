@@ -6,6 +6,9 @@ requires-python = ">=3.11"
 dependencies = ["starlette>=0.37", "uvicorn>=0.29"]
 license = { text = "MIT" }
 
+[project.urls]
+Repository = "https://github.com/brichards2014/CEN4010-Final-Project"
+
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 

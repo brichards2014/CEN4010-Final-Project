@@ -2,8 +2,8 @@
 
 A bounded prototype for CEN 4010 (Principles of Software Engineering). It helps a university office review excess-hours surcharge appeals (Fla. Stat. 1009.286) by turning a student's submission into a cited case brief. People review, map and decide. The software never recommends or decides an outcome.
 
-Repository: https://github.com/YOUR-USERNAME/excess-hours-appeal-briefing
-Demo video: ADD-LINK-HERE
+- Repository: https://github.com/brichards2014/CEN4010-Final-Project
+- Live demonstration: runs locally. See [Run](#run). A recorded demo link will be added here.
 
 All data in this repository is synthetic. The policy text in `knowledge_base.json` is a labeled placeholder. See [Limitations](docs/limitations.md).
 
@@ -49,7 +49,7 @@ Code layout:
 | `src/appeals/brief.py` | Brief template |
 | `src/appeals/api.py` | HTTP API and static UI |
 | `src/appeals/knowledge_base.json` | 8 categories and statute and policy passages (placeholder text) |
-| `tests/` | 75 automated tests |
+| `tests/` | 80 automated tests |
 | `docs/` | Traceability, design changes, limitations, AI assistance log |
 
 ## Prerequisites
@@ -60,6 +60,8 @@ Code layout:
 ## Setup
 
 ```
+git clone https://github.com/brichards2014/CEN4010-Final-Project.git
+cd CEN4010-Final-Project
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
@@ -105,6 +107,7 @@ Tests cover normal paths, exception paths (bad input, wrong role, wrong state) a
 ## Data guidance
 
 - Use synthetic data only. Do not commit student records, real documents or keys.
+- Sample appeals are in [`data/sample/`](data/sample/README.md). Each file lists its expected result, and a test checks it.
 - Demo tokens exist only when `APPEALS_DEMO_MODE=1`.
 - The database file is git-ignored.
 

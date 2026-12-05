@@ -1,0 +1,7 @@
+{
+  "category": "other",
+  "description": "I was hospitalized for surgery in Spring 2022 and had to withdraw from ENC1101. The withdrawal removed 3 credit hours from my load. My doctor wrote a letter dated 2022-02-14.",
+  "attachments": [
+    {"filename": "provider_letter.txt", "content_type": "text/plain", "content": "Synthetic letter. The patient was treated at the hospital in February 2022 and could not attend classes for six weeks."}
+  ]
+}
