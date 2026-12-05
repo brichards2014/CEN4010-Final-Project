@@ -8,7 +8,7 @@ from pathlib import Path
 
 from starlette.applications import Starlette
 from starlette.requests import Request
-from starlette.responses import FileResponse, JSONResponse
+from starlette.responses import HTMLResponse, JSONResponse
 from starlette.routing import Route
 
 from .access import authenticate
@@ -74,7 +74,7 @@ def create_app(settings: Settings | None = None, extractor="auto", clock=None) -
             raise Invalid("Case id must be a number.") from exc
 
     async def index(request):
-        return FileResponse(STATIC / "index.html")
+        return HTMLResponse((STATIC / "index.html").read_text(encoding="utf-8"))
 
     async def health(request):
         return JSONResponse({"status": "ok", "extractor": "llm" if extractor else "rules"})
