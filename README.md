@@ -3,7 +3,23 @@
 A bounded prototype for CEN 4010 (Principles of Software Engineering). It helps a university office review excess-hours surcharge appeals (Fla. Stat. 1009.286) by turning a student's submission into a cited case brief. People review, map and decide. The software never recommends or decides an outcome.
 
 - Repository: https://github.com/brichards2014/CEN4010-Final-Project
-- Live demonstration: runs locally. See [Run](#run). A recorded demo link will be added here.
+- Live demonstration: 
+
+https://github.com/user-attachments/assets/9e64ecbc-a349-4616-98a0-81482a974d28
+
+
+https://github.com/user-attachments/assets/6f7c34c8-16b7-43bf-8cfe-ab021f4060c9
+
+
+https://github.com/user-attachments/assets/bdacf36d-be84-4718-8515-f16d9b75f420
+
+
+
+https://github.com/user-attachments/assets/0e637554-2f5f-4e22-89db-c07fee345c8f
+
+
+
+
 
 All data in this repository is synthetic. The policy text in `knowledge_base.json` is a labeled placeholder. See [Limitations](docs/limitations.md).
 
